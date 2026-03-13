@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAME Analisia - Dulantzi</title>
+    <style>
+        :root {
+            --corregir-color: #E67E22; /* Naranja */
+            --afrontar-color: #E74C3C; /* Rojo */
+            --mantener-color: #2980B9; /* Azul */
+            --exprimir-color: #27AE60; /* Verde */
+            --bg-color: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --text-main: #2C3E50;
+            --text-muted: #5D6D7E;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .came-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin: 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        .grid-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid #EEE;
+            padding-bottom: 15px;
+        }
+
+        /* Colores específicos por tarjeta */
+        .corregir::before { background-color: var(--corregir-color); }
+        .corregir h2 { color: var(--corregir-color); }
+        
+        .afrontar::before { background-color: var(--afrontar-color); }
+        .afrontar h2 { color: var(--afrontar-color); }
+        
+        .mantener::before { background-color: var(--mantener-color); }
+        .mantener h2 { color: var(--mantener-color); }
+        
+        .exprimir::before { background-color: var(--exprimir-color); }
+        .exprimir h2 { color: var(--exprimir-color); }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            margin-bottom: 20px;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        li::before {
+            content: "■";
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            top: -2px;
+        }
+
+        .corregir li::before { color: var(--corregir-color); }
+        .afrontar li::before { color: var(--afrontar-color); }
+        .mantener li::before { color: var(--mantener-color); }
+        .exprimir li::before { color: var(--exprimir-color); }
+
+        strong {
+            color: var(--text-main);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-matrix {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="came-container">
+        <div class="header">
+            <h1>CAME Analisia</h1>
+        </div>
+
+        <div class="grid-matrix">
+            
+            <div class="card corregir">
+                <h2>🛠️ Corregir</h2>
+                <ul>
+                    <li><strong>Praktikotasuna landu:</strong> proiektu txikiak eta aplikagarriak martxan jarri.</li>
+                    <li><strong>Epemuga zorrotzak ezarri:</strong> Sobreanalisia mugatzeko, erabakiak hartzeko edo lanak amaitzeko denbora-muga finkoak jarri.</li>
+                    <li><strong>Dibulgazio teknikak ikasi:</strong> Ideia konplexuak sinplifikatzeko, storytelling-a edo komunikazio eraginkorreko ikastaroak egin.</li>
+                    <li><strong>Esperientzia pilatu:</strong> Boluntariotza, praktikak edo kolaborazio txikiak bilatu.</li>
+                </ul>
+            </div>
+
+            <div class="card afrontar">
+                <h2>🛡️ Afrontar</h2>
+                <ul>
+                    <li><strong>Balio erantsia erakutsi:</strong> Filosofiaren pertsepzio sozial eskasaren aurrean, pentsamendu kritikoak enpresetan edo gizartean dituen onura praktikoak azpimarratu.</li>
+                    <li><strong>Mugikortasuna baloratu:</strong> Finantziazio falta arazo bat bada, beste herrialdeetako bekak edo laguntzak bilatzeko plana osatu.</li>
+                    <li><strong>Nitxoak aurkitu:</strong> Filosofia modu tradizionalean irakasten ez den lekuetan espazioa irabazi.</li>
+                </ul>
+            </div>
+
+            <div class="card mantener">
+                <h2>🏛️ Mantener</h2>
+                <ul>
+                    <li><strong>Etengabeko prestakuntza:</strong> Testu konplexuak ulertzeko gaitasuna mantendu, irakurketa sakona eta eguneratua mantenduz.</li>
+                    <li><strong>Zorroztasun etikoa:</strong> Proiektu edo lan guztietan etikaren aldeko interesa "marka pertsonal" gisa erabili.</li>
+                    <li><strong>Sareak eraiki:</strong> Mundua ezagutzeko nahia erabili nazioarteko kontaktuak edo pentsalari sareak sortzeko.</li>
+                </ul>
+            </div>
+
+            <div class="card exprimir">
+                <h2>🚀 Exprimir</h2>
+                <ul>
+                    <li><strong>Eduki digitalak sortu:</strong> Interneten dagoen hazkundea aprobetxatu eta filosofia modu erraz batean zabaltzeko plataforma bat sortu (Podcast, TikTok, Instagram, Youtube…).</li>
+                    <li><strong>Gaurkotasuneko gaiak jorratu:</strong> Jendeak bizitzaren zentzuaz edo politikaz dituen kezkak erabili nire edukiak edo zerbitzuak bideratzeko.</li>
+                    <li><strong>Hezkuntza ez-formala:</strong> Eskola tradizionaletik kanpo (elkarteak, enpresak, online ikastaroak) dibulgazio aukerak esploratzea.</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
